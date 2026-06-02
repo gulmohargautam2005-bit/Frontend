@@ -6,13 +6,10 @@ import TextField from '@mui/material/TextField';
 import { useState } from 'react';
 
 import { Button } from "@mui/material";
-import { Link } from "react-router-dom";
 import { signInWithPopup } from "firebase/auth";
 
 import { auth, provider } from "../../firebase";
 import { useNavigate } from "react-router-dom";
-
-import Stack from '@mui/material/Stack';
 import Snackbar from '@mui/material/Snackbar';
 import Alert from '@mui/material/Alert';
 import { postDataToAPI } from '../../utils/api';
@@ -28,8 +25,6 @@ const Signup = () => {
   // 
   const [open, setOpen] = useState(false);
   const [khula, setkhula] = useState(false);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   // ===================
   // sound effect
@@ -160,9 +155,8 @@ const Signup = () => {
   const Context = useContext(Mycontext)
 
   useEffect(() => {
-    Context.setisheaderfootershow(false)
-
-  }, []);
+    Context.setisheaderfootershow(false);
+  }, [Context]);
   return (
 
     <section className="section signInPage">
@@ -185,7 +179,7 @@ const Signup = () => {
       <div className="container">
         <div className="box card p-3 shadow border-0">
           <div className="text-center">
-            <img className="w-100" src={Logo} />
+            <img className="w-100" src={Logo} alt="Logo" />
           </div>
           <h2>sign up</h2>
 

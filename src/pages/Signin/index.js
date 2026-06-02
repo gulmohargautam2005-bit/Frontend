@@ -10,7 +10,6 @@ import { signInWithPopup } from "firebase/auth";
 
 import { auth, provider } from "../../firebase";
 import { useNavigate } from "react-router-dom";
-import Stack from '@mui/material/Stack';
 import Snackbar from '@mui/material/Snackbar';
 import Alert from '@mui/material/Alert';
 
@@ -84,8 +83,6 @@ const Signin = () => {
   }
   const [open, setOpen] = useState(false);
   const [khula, setkhula] = useState(false);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
   const [formfield, setformfield] = useState({
@@ -156,9 +153,8 @@ const Signin = () => {
   const Context = useContext(Mycontext)
 
   useEffect(() => {
-    Context.setisheaderfootershow(false)
-
-  }, []);
+    Context.setisheaderfootershow(false);
+  }, [Context]);
   return (
 
     <section className="section signInPage">
@@ -181,7 +177,7 @@ const Signin = () => {
       <div className="container">
         <div className="box card p-3 shadow border-0">
           <div className="text-center">
-            <img className="w-100" src={Logo} />
+            <img className="w-100" src={Logo} alt="Logo" />
           </div>
           <h2>sign in</h2>
 
@@ -194,7 +190,7 @@ const Signin = () => {
               <TextField id="standard-basic" label="Password" value={formfield.password} name="password" onChange={onchangeinput} type="Password" variant="outlined" required />
             </div>
 
-            <a className="border-effect">Forgot password</a>
+            <button type="button" className="border-effect btn btn-link p-0">Forgot password</button>
 
             <div className="d-flex align-items-center mt-3 mb-3 row ">
               <Button fullWidth className="col mr-3" type="submit"
@@ -280,7 +276,7 @@ const Signin = () => {
       <Snackbar
         open={khula}
         autoHideDuration={3000}
-        onClose={() => setOpen(false)}
+        onClose={() => setkhula(false)}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
       >
         <Alert severity="success" variant="filled">
